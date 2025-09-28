@@ -1,0 +1,59 @@
+{
+  "video": {
+    "source": 0,
+    "frame_width": 640,
+    "frame_height": 480,
+    "show_fps": true
+  },
+  "detection": {
+    "color": {
+      "lower1": [0, 120, 70],
+      "upper1": [10, 255, 255],
+      "lower2": [170, 120, 70],
+      "upper2": [180, 255, 255]
+    },
+    "min_contour_area": 300,
+    "morphology": {
+      "kernel_size": 7,
+      "open_iterations": 1,
+      "close_iterations": 1
+    }
+  },
+  "prediction": {
+    "use_kalman": false,
+    "latency_sec": 0.08,
+    "smoothing_alpha": 0.6,
+    "kalman": {
+      "process_noise": 1e-2,
+      "measurement_noise": 1e-1,
+      "error_cov_post": 1.0
+    }
+  },
+  "visual": {
+    "show_mask": true,
+    "overlay_scale": 1.0,
+    "crosshair_size": 20
+  },
+  "logging": {
+    "enable": true,
+    "level": "INFO",
+    "save_path": "aim_demo_log.csv",
+    "log_interval_sec": 0.1
+  },
+  "simulation": {
+    "enabled": false,
+    "spawn_rate_per_min": 10,
+    "targets": [
+      {
+        "id": "t1",
+        "position": [10.0, 2.0, 1.7],
+        "velocity": [ -0.5, 0.2, 0.0 ]
+      },
+      {
+        "id": "t2",
+        "position": [8.0, -1.5, 1.6],
+        "velocity": [ 0.2, 0.1, 0.0 ]
+      }
+    ]
+  }
+}
